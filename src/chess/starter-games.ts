@@ -1,0 +1,133 @@
+import { buildPgnString } from './rules';
+import type { GameRecord } from './types';
+
+function makeSeededGame(
+  spec: Omit<GameRecord, 'pgn' | 'isSeeded' | 'coachNotes' | 'updatedAt'>,
+): GameRecord {
+  const pgn = buildPgnString(spec.moves, {
+    event: spec.event,
+    site: spec.site,
+    date: spec.date,
+    white: spec.white,
+    black: spec.black,
+    result: spec.result,
+    eco: spec.eco,
+    openingName: spec.openingName,
+  });
+  return {
+    ...spec,
+    pgn,
+    isSeeded: true,
+    coachNotes: [],
+    updatedAt: '2026-01-01T00:00:00.000Z',
+  };
+}
+
+export const SEEDED_CLASSIC_GAMES: readonly GameRecord[] = [
+  makeSeededGame({
+    id: 'gm-kasparov-immortal-1999',
+    title: "Kasparov's Immortal",
+    event: 'Hoogovens Tournament',
+    site: 'Wijk aan Zee NED',
+    date: '1999.01.20',
+    white: 'Garry Kasparov',
+    black: 'Veselin Topalov',
+    whiteElo: 2812,
+    blackElo: 2700,
+    result: '1-0',
+    eco: 'B07',
+    openingName: 'Pirc Defense',
+    description:
+      'Featuring the legendary 24. Rxd4!! rook sacrifice and a 15-move king hunt across the entire board.',
+    moves: [
+      'e4', 'd6', 'd4', 'Nf6', 'Nc3', 'g6', 'Be3', 'Bg7', 'Qd2', 'c6',
+      'f3', 'b5', 'Nge2', 'Nbd7', 'Bh6', 'Bxh6', 'Qxh6', 'Bb7', 'a3', 'e5',
+      'O-O-O', 'Qe7', 'Kb1', 'a6', 'Nc1', 'O-O-O', 'Nb3', 'exd4', 'Rxd4', 'c5',
+      'Rd1', 'Nb6', 'g3', 'Kb8', 'Na5', 'Ba8', 'Bh3', 'd5', 'Qf4+', 'Ka7',
+      'Rhe1', 'd4', 'Nd5', 'Nbxd5', 'exd5', 'Qd6', 'Rxd4', 'cxd4', 'Re7+', 'Kb6',
+      'Qxd4+', 'Kxa5', 'b4+', 'Ka4', 'Qc3', 'Qxd5', 'Ra7', 'Bb7', 'Rxb7', 'Qc4',
+      'Qxf6', 'Kxa3', 'Qxa6+', 'Kxb4', 'c3+', 'Kxc3', 'Qa1+', 'Kd2', 'Qb2+', 'Kd1',
+      'Bf1', 'Rd2', 'Rd7', 'Rxd7', 'Bxc4', 'bxc4', 'Qxh8', 'Rd3', 'Qa8', 'c3',
+      'Qa4+', 'Ke1', 'f4', 'f5', 'Kc1', 'Rd2', 'Qa7',
+    ],
+  }),
+  makeSeededGame({
+    id: 'gm-morphy-opera-1858',
+    title: 'The Opera Game',
+    event: 'Paris Opera House',
+    site: 'Paris FRA',
+    date: '1858.11.02',
+    white: 'Paul Morphy',
+    black: 'Duke Karl / Count Isouard',
+    whiteElo: 2650,
+    blackElo: 2100,
+    result: '1-0',
+    eco: 'C41',
+    openingName: 'Philidor Defense',
+    description:
+      'The textbook masterpiece of rapid development, piece coordination, and queen sacrifice for back-rank mate.',
+    moves: [
+      'e4', 'e5', 'Nf3', 'd6', 'd4', 'Bg4', 'dxe5', 'Bxf3', 'Qxf3', 'dxe5',
+      'Bc4', 'Nf6', 'Qb3', 'Qe7', 'Nc3', 'c6', 'Bg5', 'b5', 'Nxb5', 'cxb5',
+      'Bxb5+', 'Nbd7', 'O-O-O', 'Rd8', 'Rxd7', 'Rxd7', 'Rd1', 'Qe6', 'Bxd7+', 'Nxd7',
+      'Qb8+', 'Nxb8', 'Rd8#',
+    ],
+  }),
+  makeSeededGame({
+    id: 'gm-fischer-century-1956',
+    title: 'Game of the Century',
+    event: 'Rosenwald Memorial',
+    site: 'New York USA',
+    date: '1956.10.17',
+    white: 'Donald Byrne',
+    black: 'Bobby Fischer',
+    whiteElo: 2450,
+    blackElo: 2400,
+    result: '0-1',
+    eco: 'D92',
+    openingName: 'Grünfeld Defense',
+    description:
+      '13-year-old Bobby Fischer unleashes 11...Na4!! and the immortal 17...Be6!! queen sacrifice to windmill White.',
+    moves: [
+      'Nf3', 'Nf6', 'c4', 'g6', 'Nc3', 'Bg7', 'd4', 'O-O', 'Bf4', 'd5',
+      'Qb3', 'dxc4', 'Qxc4', 'c6', 'e4', 'Nbd7', 'Rd1', 'Nb6', 'Qc5', 'Bg4',
+      'Bg5', 'Na4', 'Qa3', 'Nxc3', 'bxc3', 'Nxe4', 'Bxe7', 'Qb6', 'Bc4', 'Nxc3',
+      'Bc5', 'Rfe8+', 'Kf1', 'Be6', 'Bxb6', 'Bxc4+', 'Kg1', 'Ne2+', 'Kf1', 'Nxd4+',
+      'Kg1', 'Ne2+', 'Kf1', 'Nc3+', 'Kg1', 'axb6', 'Qb4', 'Ra4', 'Qxb6', 'Nxd1',
+      'h3', 'Rxa2', 'Kh2', 'Nxf2', 'Re1', 'Rxe1', 'Qd8+', 'Bf8', 'Nxe1', 'Bd5',
+      'Nf3', 'Ne4', 'Qb8', 'b5', 'h4', 'h5', 'Ne5', 'Kg7', 'Kg1', 'Bc5+',
+      'Kf1', 'Ng3+', 'Ke1', 'Bb4+', 'Kd1', 'Bb3+', 'Kc1', 'Ne2+', 'Kb1', 'Nc3+',
+      'Kc1', 'Rc2#',
+    ],
+  }),
+  makeSeededGame({
+    id: 'gm-carlsen-endgame-2013',
+    title: 'Carlsen Endgame Technique',
+    event: 'World Chess Championship (Game 5)',
+    site: 'Chennai IND',
+    date: '2013.11.15',
+    white: 'Magnus Carlsen',
+    black: 'Viswanathan Anand',
+    whiteElo: 2870,
+    blackElo: 2775,
+    result: '1-0',
+    eco: 'D31',
+    openingName: 'Semi-Slav / Queen\'s Gambit Endgame',
+    description:
+      'Magnus Carlsen squeezes a seemingly equal rook-and-bishop endgame into a decisive passed-pawn breakthrough.',
+    moves: [
+      'c4', 'e6', 'd4', 'd5', 'Nc3', 'c6', 'e4', 'dxe4', 'Nxe4', 'Bb4+',
+      'Nc3', 'c5', 'a3', 'Ba5', 'Nf3', 'Nf6', 'Be3', 'Nc6', 'Qd3', 'cxd4',
+      'Nxd4', 'Ng4', 'O-O-O', 'Nxe3', 'fxe3', 'Bc7', 'Nxc6', 'bxc6', 'Qxd8+', 'Bxd8',
+      'Be2', 'Ke7', 'Bf3', 'Bd7', 'Ne4', 'Bb6', 'c5', 'f5', 'cxb6', 'fxe4',
+      'b7', 'Rab8', 'Bxe4', 'Rxb7', 'Rhf1', 'Rb5', 'Rf4', 'g5', 'Rf3', 'h5',
+      'Rdf1', 'Be8', 'Bc2', 'Rc5', 'Rf6', 'h4', 'e4', 'a5', 'Kd2', 'Rb5',
+      'b3', 'Bh5', 'Kc3', 'Rc5+', 'Kb2', 'Rd8', 'R1f2', 'Rd4', 'Rh6', 'Bd1',
+      'Bb1', 'Rb5', 'Kc3', 'c5', 'Rb2', 'e5', 'Rg6', 'a4', 'Rxg5', 'Rxb3+',
+      'Rxb3', 'Bxb3', 'Rxe5+', 'Kd6', 'Rh5', 'Rd1', 'e5+', 'Kd5', 'Bh7', 'Rc1+',
+      'Kb2', 'Rg1', 'Bg8+', 'Kc6', 'Rh6+', 'Kd7', 'Bxb3', 'axb3', 'Kxb3', 'Rxg2',
+      'Rxh4', 'Ke6', 'a4', 'Kxe5', 'a5', 'Kd6', 'Rh7', 'Kd5', 'a6', 'c4+',
+      'Kc3', 'Ra2', 'a7', 'Kc5', 'h4',
+    ],
+  }),
+];

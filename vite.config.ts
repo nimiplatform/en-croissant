@@ -1,50 +1,47 @@
-/// <reference types="vitest/config" />
-import { resolve } from "node:path";
-import react from "@vitejs/plugin-react";
-import { tanstackRouter } from "@tanstack/router-plugin/vite";
-import { defineConfig } from "vite";
-import * as os from "node:os";
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { nimiAppVitePlugin } from '@nimiplatform/app-tools/vite';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
-const isDebug = !!process.env.TAURI_ENV_DEBUG;
-const host = process.env.TAURI_DEV_HOST;
+const repoRoot = path.dirname(fileURLToPath(import.meta.url));
 
-// https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const isWebCarrier =
+    mode === 'web' || mode === 'web-release' || process.env.NIMI_APP_CARRIER === 'web';
+  const outDir = path.resolve(repoRoot, isWebCarrier ? 'dist-web' : 'dist/renderer');
+
+  return {
+    root: repoRoot,
+    base: isWebCarrier ? '/' : './',
+    cacheDir: path.resolve(repoRoot, '.vite'),
     plugins: [
-        tanstackRouter({
-            target: "react",
-        }),
-        react({ compiler: true }),
+      nimiAppVitePlugin({
+        root: repoRoot,
+        ...(isWebCarrier ? { env: { NIMI_APP_CARRIER: 'web' } } : {}),
+      }),
+      tailwindcss(),
+      react(),
     ],
-    server: {
-        port: 1420,
-        strictPort: true,
-        host: host || false,
-        hmr: host
-            ? {
-                  protocol: "ws",
-                  host,
-                  port: 1421,
-              }
-            : undefined,
-        watch: {
-            ignored: ["**/src-tauri/**"],
-        },
+    resolve: {
+      alias: {
+        '@': path.resolve(repoRoot, 'src'),
+      },
     },
     build: {
-        minify: isDebug ? false : "esbuild",
-        sourcemap: isDebug ? "inline" : false,
-        target: process.env.TAURI_ENV_PLATFORM == "windows" ? "chrome105" : "safari13",
+      outDir,
+      emptyOutDir: true,
+      sourcemap: false,
+      minify: true,
     },
-    resolve: {
-        alias: {
-            "@": resolve(import.meta.dirname, "./src"),
-        },
+    server: {
+      host: '127.0.0.1',
+      port: 4463,
+      strictPort: true,
+      watch: {
+        ignored: ['**/.nimi/local/**', '**/dist/**', '**/dist-web/**'],
+      },
     },
-    test: {
-        environment: "jsdom",
-    },
-    define: {
-        "import.meta.env.VITE_PLATFORM": JSON.stringify(os.platform()),
-    },
+  };
 });

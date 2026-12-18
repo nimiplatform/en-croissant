@@ -1,61 +1,33 @@
-<br />
 <div align="center">
-  <a href="https://github.com/franciscoBSalgueiro/en-croissant">
-    <img width="115" height="115" src="https://github.com/franciscoBSalgueiro/en-croissant/blob/master/src-tauri/icons/icon.png" alt="Logo">
-  </a>
-
-<h3 align="center">En Croissant</h3>
-
-  <p align="center">
-    The Ultimate Chess Toolkit
-    <br />
-    <a href="https://www.encroissant.org"><strong>encroissant.org</strong></a>
-    <br />
-    <br />
-    <a href="https://discord.gg/tdYzfDbSSW">Discord Server</a>
-    ·
-    <a href="https://www.encroissant.org/download">Download</a>
-    .
-    <a href="https://www.encroissant.org/docs">Explore the docs</a>
-  </p>
+  <img width="96" height="96" src="./assets/icon.png" alt="En Croissant Logo" />
+  <h3>En Croissant (Nimi App)</h3>
+  <p>The Ultimate Local-First Chess Toolkit — adapted for Nimi (<code>managed-web</code> + <code>web</code>).</p>
 </div>
 
-En-Croissant is an open-source, cross-platform chess GUI that aims to be powerful, customizable and easy to use.
+Adapted from upstream [franciscoBSalgueiro/en-croissant](https://github.com/franciscoBSalgueiro/en-croissant) (baseline commit `1309e78`, licensed under GPL-3.0). Heavy Rust/Tauri native desktop boilerplate has been pruned for a fast, pure browser/local-first Vite + React + TypeScript Nimi carrier while preserving En Croissant's chess analysis UX, cburnett SVG pieces, PGN/FEN study workflows, and GPL-3.0 license.
 
 ## Features
 
-- Store and analyze your games from [lichess.org](https://lichess.org) and [chess.com](https://chess.com)
-- Multi-engine analysis. Supports all UCI engines
-- Prepare a repertoire and train it with spaced repetition
-- Simple engine and database installation and management
-- Create, manage and search databases containing millions of games with advanced filtering and fast position search
+- **Interactive SVG Chessboard & Full Rules Engine** powered by `chess.js` (castling, en passant, promotion, check/checkmate/stalemate/threefold/50-move draw, FEN import/export, board flip, click-to-move with legal move dots and last-move highlights, board themes).
+- **Built-in Offline Minimax / Alpha-Beta Chess Engine** with quiescence search, adjustable Beginner / Club / Tactical strength, live vertical **Centipawn Evaluation Bar**, Principal Variation line, and SVG best-move arrow overlay.
+- **PGN Game Library, ECO Openings Explorer & Repertoire** with 4 seeded grandmaster classics, 5 starter ECO openings, variation branching review, PGN import/export, and `localStorage` persistence.
+- **Tactical Puzzles Mode** covering Mate in 1/2, Fork, Pin, Skewer, Back-Rank, Discovered Attack, and Smothered Mate with hints and Puzzle Elo rating tracking.
+- **On-Demand Nimi AI Chess Coach (`chess_coach` slot)** for grounded position/game annotations (1-click Save Coach Note to Game) and opening study plans.
+- **Cross-App Integration (`io.github.nimiplatform.en-croissant.chess.v1`)** providing `chess.list_games` and `chess.get_stats` via `integration.provide`.
 
-![Stockfish, Leela Chess Zero, and Komodo analyzing the same position in En Croissant](https://raw.githubusercontent.com/franciscoBSalgueiro/encroisssant-site/master/public/showcase.webp)
-
-## Building from source
-
-Refer to the [Tauri documentation](https://tauri.app/start/prerequisites/) for the requirements on your platform.
-
-En-Croissant uses pnpm as the package manager for dependencies. Refer to the [pnpm install instructions](https://pnpm.io/installation) for how to install it on your platform.
+## Development
 
 ```bash
-git clone https://github.com/franciscoBSalgueiro/en-croissant
-cd en-croissant
 pnpm install
-pnpm build
+pnpm run dev:web        # http://127.0.0.1:4463
+pnpm run typecheck
+pnpm run test
+pnpm run build
+pnpm run build:web
+pnpm run check
+pnpm run pack
 ```
-
-The built app can be found at `src-tauri/target/release`
-
-## Donate
-
-If you wish to support the development of this GUI, you can do so [here](https://encroissant.org/support). All donations are greatly appreciated!
-
-## Contributing
-
-For contributing to this project please refer to the [Contributing guide](./CONTRIBUTING.md).
 
 ## License
 
-This software is licensed under GPL-3.0 License.
-Some bundled chess piece sets are distributed under separate licenses.
+This software is licensed under the [GNU General Public License v3.0](./LICENSE). Upstream copyright belongs to Francisco Salgueiro and En Croissant contributors.

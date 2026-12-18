@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --bg-app: #f4f3ef;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8f7f4;
+  --bg-subtle: #eceae3;
+  --border-subtle: #dcd8ce;
+  --border-strong: #c5bfb2;
+  --text-primary: #181a1f;
+  --text-secondary: #484d59;
+  --text-muted: #6e7482;
+  --accent: #0e9488;
+  --accent-hover: #0b7a70;
+  --accent-soft: rgba(14, 148, 136, 0.12);
+  --accent-text: #0b7a70;
+  --gold: #c98a2e;
+  --gold-soft: rgba(201, 138, 46, 0.15);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg-app: #141518;
+  --bg-surface: #1c1e24;
+  --bg-elevated: #23262e;
+  --bg-subtle: #2b2f39;
+  --border-subtle: #313643;
+  --border-strong: #434a5c;
+  --text-primary: #f1f3f5;
+  --text-secondary: #b8becb;
+  --text-muted: #828a9b;
+  --accent: #22c1b4;
+  --accent-hover: #1aa79b;
+  --accent-soft: rgba(34, 193, 180, 0.14);
+  --accent-text: #5eead4;
+  --gold: #eab354;
+  --gold-soft: rgba(234, 179, 84, 0.16);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --bg-app: #141518;
+    --bg-surface: #1c1e24;
+    --bg-elevated: #23262e;
+    --bg-subtle: #2b2f39;
+    --border-subtle: #313643;
+    --border-strong: #434a5c;
+    --text-primary: #f1f3f5;
+    --text-secondary: #b8becb;
+    --text-muted: #828a9b;
+    --accent: #22c1b4;
+    --accent-hover: #1aa79b;
+    --accent-soft: rgba(34, 193, 180, 0.14);
+    --accent-text: #5eead4;
+    --gold: #eab354;
+    --gold-soft: rgba(234, 179, 84, 0.16);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border-subtle);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ec-input {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  color: var(--text-primary);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ec-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.ec-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+}
+
+.ec-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ec-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+
+.ec-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
