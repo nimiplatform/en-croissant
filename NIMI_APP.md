@@ -28,4 +28,4 @@ Play, analyze, study openings, and solve tactical chess puzzles in a crisp, loca
 
 - The built-in offline engine runs locally in JavaScript for instant, zero-install analysis and club-level play; external native UCI binaries (such as Stockfish executables) are not spawned in the browser carrier.
 - AI Chess Coach commentary is informational study guidance and may occasionally misjudge deep tactical lines—verify concrete tactics with the local engine evaluation.
-- Adapted from the GPL-3.0-licensed [En Croissant](https://github.com/franciscoBSalgueiro/en-croissant) project by Francisco Salgueiro and contributors. Report Nimi adaptation issues at [nimiplatform/en-croissant](https://github.com/nimiplatform/en-croissant/issues).
+- Adapted from the GPL-3.0-licensed [En Croissant](https://github.com/franciscoBSalgueiro/en-croissant) project by Francisco Salgueiro and contributors. Report Nimi adaptation issues on the [Nimi issue tracker](https://github.com/nimiplatform/nimi/issues).
